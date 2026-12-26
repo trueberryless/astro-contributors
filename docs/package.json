@@ -29,7 +29,7 @@
     "astro-contributors": "workspace:*",
     "sharp": "^0.35.4"
   },
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.12.0"
   }
