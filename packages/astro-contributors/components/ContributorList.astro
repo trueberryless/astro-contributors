@@ -1,4 +1,6 @@
 ---
+import { AstroError } from "astro/errors";
+
 import { getGitHubContributors } from "../libs/github";
 import type { FormatLink } from "../libs/link";
 import FacePile from "./FacePile.astro";
@@ -6,16 +8,19 @@ import FacePile from "./FacePile.astro";
 interface Props {
   focusColor?: string;
   formatLink?: FormatLink;
-  githubRepo?: `${string}/${string}`;
+  githubRepo: `${string}/${string}`;
   ignore?: string[];
 }
 
-const {
-  focusColor,
-  formatLink,
-  githubRepo = "withastro/docs",
-  ignore,
-} = Astro.props;
+const { focusColor, formatLink, githubRepo, ignore } = Astro.props;
+
+// MDX and Markdoc don't type check props.
+if (!githubRepo) {
+  throw new AstroError(
+    "`<ContributorList>` is missing the `githubRepo` prop.",
+    "Set it to a GitHub repository in the format `owner/repo`."
+  );
+}
 
 const contributors = await getGitHubContributors(githubRepo, ignore);
 ---
