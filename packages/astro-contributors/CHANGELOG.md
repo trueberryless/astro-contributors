@@ -1,5 +1,28 @@
 # astro-contributors
 
+## 0.11.0
+
+### Minor Changes
+
+- [#145](https://github.com/trueberryless/astro-contributors/pull/145) [`f90bcfb`](https://github.com/trueberryless/astro-contributors/commit/f90bcfb620f413494758df970580e6798025ec13) Thanks [@trueberryless](https://github.com/trueberryless)! - Makes the `githubRepo` prop of `<ContributorList>` required.
+  
+  ⚠️ **BREAKING CHANGE:** `<ContributorList>` no longer shows the contributors of `withastro/docs` when `githubRepo` is left out. Set the prop to your repository:
+  
+  ```diff
+  - <ContributorList />
+  + <ContributorList githubRepo="owner/repo" />
+  ```
+  
+  If you relied on the default, pass `githubRepo="withastro/docs"`.
+
+### Patch Changes
+
+- [#145](https://github.com/trueberryless/astro-contributors/pull/145) [`f90bcfb`](https://github.com/trueberryless/astro-contributors/commit/f90bcfb620f413494758df970580e6798025ec13) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes invalid `width` and `height` attributes on the avatars of `<ContributorList>`.
+
+- [#145](https://github.com/trueberryless/astro-contributors/pull/145) [`f90bcfb`](https://github.com/trueberryless/astro-contributors/commit/f90bcfb620f413494758df970580e6798025ec13) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes contributions with a link in `.all-contributorsrc` showing up as `[object Object]` in `<AllContributors>`.
+
+- [#145](https://github.com/trueberryless/astro-contributors/pull/145) [`f90bcfb`](https://github.com/trueberryless/astro-contributors/commit/f90bcfb620f413494758df970580e6798025ec13) Thanks [@trueberryless](https://github.com/trueberryless)! - Deprecates the `PUBLIC_GITHUB_TOKEN` environment variable in favor of `GITHUB_TOKEN`, which Astro never exposes to the browser. Rename the variable, as `PUBLIC_GITHUB_TOKEN` stops being read in the release after this one.
+
 ## 0.10.2
 
 ### Patch Changes
