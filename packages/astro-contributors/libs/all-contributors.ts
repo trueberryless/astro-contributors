@@ -24,13 +24,27 @@ function findAllContributorsRcPath(directory: string): string | undefined {
 function parseAllContributorsRc(content: string) {
   const rc: unknown = JSON.parse(content);
 
-  return isAllContributorsRc(rc) ? rc.contributors : [];
+  return isAllContributorsRc(rc)
+    ? rc.contributors.map(normalizeContributor)
+    : [];
 }
 
 function isAllContributorsRc(rc: unknown): rc is AllContributorsRc {
   if (typeof rc !== "object" || rc === null) return false;
 
   return Array.isArray((rc as { contributors?: unknown }).contributors);
+}
+
+function normalizeContributor({
+  contributions,
+  ...contributor
+}: AllContributorsRcContributor): AllContributorsContributor {
+  return {
+    ...contributor,
+    contributions: contributions.map((contribution) =>
+      typeof contribution === "string" ? contribution : contribution.type
+    ),
+  };
 }
 
 export interface AllContributorsContributor {
@@ -42,5 +56,12 @@ export interface AllContributorsContributor {
 }
 
 interface AllContributorsRc {
-  contributors: AllContributorsContributor[];
+  contributors: AllContributorsRcContributor[];
+}
+
+interface AllContributorsRcContributor extends Omit<
+  AllContributorsContributor,
+  "contributions"
+> {
+  contributions: (string | { type: string; url: string })[];
 }

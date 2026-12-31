@@ -1,3 +1,5 @@
+import { getSecret } from "astro:env/server";
+
 const PAGE_SIZE = 100;
 
 const contributorsCache = new Map<string, Promise<GitHubContributor[]>>();
@@ -59,7 +61,7 @@ async function fetchGitHubContributors(
 
 async function fetchGitHubContributorsPage(repo: string, page: number) {
   const response = await fetch(getGitHubContributorsUrl(repo, page), {
-    headers: getGitHubHeaders(import.meta.env.PUBLIC_GITHUB_TOKEN),
+    headers: getGitHubHeaders(getGitHubToken()),
   });
 
   if (!response.ok) {
@@ -73,6 +75,11 @@ async function fetchGitHubContributorsPage(repo: string, page: number) {
 
 function getGitHubContributorsUrl(repo: string, page: number) {
   return `https://api.github.com/repos/${repo}/contributors?per_page=${PAGE_SIZE}&page=${page}`;
+}
+
+function getGitHubToken() {
+  // `PUBLIC_GITHUB_TOKEN` is a deprecated fallback.
+  return getSecret("GITHUB_TOKEN") || import.meta.env.PUBLIC_GITHUB_TOKEN;
 }
 
 function getGitHubHeaders(token: string | undefined): Record<string, string> {
